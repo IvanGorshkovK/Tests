@@ -13,11 +13,16 @@ public class OrderService {
             return "Ошибка! Заказ не выполнен";
         }
 
-        int saveID = orderRepository.saveOrder(order);
+        try {
+            int savedId = orderRepository.saveOrder(order);
 
-        if(saveID > 0){
-           return "Order processed successfully";
-        }else {
+            if (savedId > 0) {
+                return "Order processed successfully";
+            } else {
+                return "Order processing failed";
+            }
+        } catch (Exception e) {
+
             return "Order processing failed";
         }
     }

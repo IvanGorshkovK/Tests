@@ -64,7 +64,7 @@ public class TestOrderService {
 
     @Test
     void failProcessOrderTest(){
-        when(orderRepository.saveOrder(order)).thenReturn(0);
+        when(orderRepository.saveOrder(order)).thenThrow(new RuntimeException());
 
         String result = orderService.processOrder(order);
 
